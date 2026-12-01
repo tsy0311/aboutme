@@ -1,327 +1,785 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional Portfolio - Frontend Developer specializing in modern web applications">
-    <meta name="keywords" content="portfolio, frontend developer, web development, JavaScript, React, HTML, CSS">
-    <meta name="author" content="Your Name">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Your Name - Frontend Developer Portfolio">
-    <meta property="og:description" content="Professional portfolio showcasing modern web development projects and skills">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yourusername.github.io/portfolio">
-    <meta property="og:image" content="./assets/og-image.jpg">
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Your Name - Frontend Developer Portfolio">
-    <meta name="twitter:description" content="Professional portfolio showcasing modern web development projects and skills">
-    <meta name="twitter:image" content="./assets/og-image.jpg">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
-    
-    <title>Your Name - Frontend Developer Portfolio</title>
-  <script type="module" crossorigin src="./assets/index-Cmi9Ix0X.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D70K1hs_.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adison Teo · Ship Log</title>
+<meta name="description" content="Adison Teo, software engineer and founder in Malaysia. Six builds since 2022, from a clothing brand to AI agents and ML models.">
+<meta property="og:title" content="Adison Teo · Ship Log">
+<meta property="og:description" content="Six builds since 2022. Four in 2026. Software engineer and founder in Malaysia.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Layout: a ship log. Open water (Vanta waves) behind the headline; a pinned, to-scale month ruler that a scrubbed playhead sails across; a newest-first ledger holds the detail. Left-aligned throughout. */
+:root {
+  --ground: #eef2ee;
+  --panel: #f8faf7;
+  --ink: #13201a;
+  --muted: #4f5f56;
+  --rule: #cbd5cd;
+  --accent: #2b45d8;
+  --accent-soft: #dde3fb;
+  --band: rgba(43, 69, 216, .07);
+  --wave: #c3cfe9;
+  --f-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0e1411; --panel: #141c18; --ink: #e4ebe6; --muted: #9cada3; --rule: #2a3630;
+    --accent: #95a6ff; --accent-soft: #1f2748; --band: rgba(149, 166, 255, .08); --wave: #14203a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0e1411; --panel: #141c18; --ink: #e4ebe6; --muted: #9cada3; --rule: #2a3630;
+  --accent: #95a6ff; --accent-soft: #1f2748; --band: rgba(149, 166, 255, .08); --wave: #14203a; color-scheme: dark;
+}
+
+/* Lenis recommended CSS */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+* { box-sizing: border-box; }
+body {
+  background: var(--ground); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.note { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* top bar */
+.top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem; }
+.top b { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; }
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a { text-decoration: none; color: var(--muted); padding-block: .5rem; }
+.top nav a:hover { color: var(--ink); }
+
+/* hero over open water */
+.hero-zone { position: relative; isolation: isolate; }
+.water {
+  position: absolute; z-index: -1; top: calc(-1 * env(safe-area-inset-top, 0px)); bottom: 0;
+  left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden;
+  background: linear-gradient(180deg, var(--ground) 0%, var(--wave) 100%);
+}
+.water::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(180deg, transparent, var(--ground)); pointer-events: none; }
+.water canvas { display: block; opacity: .9; }
+.hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem); display: grid; gap: 1.75rem; }
+.hero .note { color: var(--ink); }
+h1 {
+  font-family: var(--f-display); font-weight: 800; font-stretch: 78%;
+  font-size: clamp(3rem, 10.5vw, 8.5rem); line-height: .92; letter-spacing: -.035em;
+  margin: 0; text-wrap: balance;
+}
+h1 .line { display: block; }
+.lede { max-width: 58ch; margin: 0; font-size: 1.15rem; }
+.ctas { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; font: 600 1rem var(--f-body);
+  padding: .8rem 1.4rem; border-radius: 999px; text-decoration: none; cursor: pointer;
+  border: 1.5px solid var(--ink); background: var(--ground); color: var(--ink);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--ground); }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+
+/* ruler */
+.ruler-sec { padding-block: 2.5rem 3rem; background: var(--ground); }
+.ruler-sec.pinned { min-height: 100svh; display: grid; align-content: center; }
+.ruler-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.ruler-head h2 { margin: 0; }
+.now { font-weight: 600; color: var(--accent); min-height: 1.6em; }
+.scroller { overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: .5rem; }
+.ruler { position: relative; min-width: 760px; height: 290px; }
+.band { position: absolute; top: 0; bottom: 80px; background: var(--band); border-left: 1px dashed var(--accent); }
+.band span { position: absolute; left: .6rem; top: .4rem; color: var(--accent); font-size: .85rem; font-weight: 600; }
+.axis { position: absolute; left: 0; right: 0; bottom: 80px; height: 1px; background: var(--ink); }
+.tick { position: absolute; bottom: 80px; width: 1px; background: var(--rule); height: 6px; }
+.tick.year { background: var(--ink); height: 14px; }
+.yr { position: absolute; bottom: 52px; transform: translateX(-50%); color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.wake { position: absolute; left: 0; bottom: 79px; height: 3px; width: 0; background: var(--accent); }
+.playhead { position: absolute; top: 0; bottom: 80px; left: 0; width: 2px; background: var(--accent); opacity: 0; pointer-events: none; }
+.playhead::after { content: ""; position: absolute; bottom: -6px; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.is-scrub .playhead { opacity: 1; }
+
+.mk { position: absolute; bottom: 80px; display: flex; flex-direction: column; align-items: flex-end; transform: translateX(-100%); }
+.mk.below { bottom: auto; top: 214px; align-items: flex-start; transform: none; flex-direction: column-reverse; }
+.mk button {
+  all: unset; cursor: pointer; white-space: nowrap; font: 600 .9rem var(--f-body);
+  padding: .3rem .6rem; border-radius: 4px; color: var(--ink); background: var(--panel); border: 1px solid var(--rule);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.mk button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mk button small { font-weight: 400; font-size: .75rem; color: var(--muted); margin-left: .4rem; }
+.mk .stem { width: 1px; background: var(--ink); }
+.mk .dot { position: absolute; bottom: -4px; right: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--ground); border: 2px solid var(--accent); }
+.mk.below .dot { top: -4px; bottom: auto; left: -4px; right: auto; }
+.mk.past .dot, .mk.on .dot { background: var(--accent); }
+.mk.past button { border-color: var(--accent); }
+.mk.on button, .mk button:hover { background: var(--accent); border-color: var(--accent); color: var(--ground); }
+.mk.on button small, .mk button:hover small { color: var(--ground); }
+.span-bar { position: absolute; bottom: 76px; height: 9px; border-radius: 5px; background: var(--accent); opacity: .85; }
+
+/* ledger */
+section h2 {
+  font-family: var(--f-display); font-weight: 700; font-stretch: 85%;
+  font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1; letter-spacing: -.02em; margin: 0; text-wrap: balance;
+}
+.ledger { padding-block: 3rem; border-top: 1px solid var(--rule); }
+.rows { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.row {
+  display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 11rem; gap: 1.5rem;
+  padding-block: 1.75rem; border-bottom: 1px solid var(--rule); transition: background .5s;
+}
+.row.flash { background: var(--accent-soft); }
+.row .when { display: grid; gap: .2rem; align-content: start; font-variant-numeric: tabular-nums; }
+.row .when strong { font-weight: 600; }
+.row .when span { color: var(--muted); font-size: .875rem; }
+.row h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.015em; margin: 0 0 .5rem; }
+.row p { margin: 0; max-width: 60ch; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; padding: 0; list-style: none; }
+.tags li { font-size: .8rem; padding: .15rem .55rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--muted); }
+.proof { text-align: right; align-self: start; }
+.proof b { display: block; font-family: var(--f-display); font-weight: 800; font-stretch: 80%; font-size: 2.6rem; line-height: 1; color: var(--accent); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.proof span { display: block; margin-top: .35rem; color: var(--muted); font-size: .875rem; line-height: 1.35; }
+
+/* toolkit */
+.kit { padding-block: 3rem; border-top: 1px solid var(--rule); }
+.kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
+.kit-grid h3 { font: 600 1rem var(--f-body); margin: 0 0 .5rem; padding-top: .75rem; border-top: 2px solid var(--ink); }
+.kit-grid p { margin: 0; color: var(--muted); }
+
+/* contact */
+.contact { padding-block: 3.5rem 4rem; border-top: 1px solid var(--rule); display: grid; gap: 1.5rem; }
+.contact p { margin: 0; max-width: 56ch; color: var(--muted); }
+.mail { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.mail output {
+  font-family: var(--f-display); font-weight: 700; font-stretch: 82%;
+  font-size: clamp(1.6rem, 5.5vw, 3.6rem); letter-spacing: -.02em; line-height: 1.05;
+  user-select: all; overflow-wrap: anywhere; min-width: 0;
+}
+.copied { color: var(--accent); min-height: 1.4em; font-size: .9rem; }
+.links a { text-decoration: none; border-bottom: 1px solid var(--rule); padding-block: .4rem; }
+.links a:hover { border-color: var(--accent); }
+
+footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .row .when { display: flex; gap: .75rem; align-items: baseline; }
+  .proof { text-align: left; display: flex; align-items: baseline; gap: .6rem; }
+  .proof b { font-size: 2rem; }
+  .proof span { margin: 0; }
+  .kit-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+</style>
+
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-    <div id="particles"></div>
-    
-    <!-- Header Section -->
-    <header>
-        <nav class="navbar">
-            <a href="#" class="navbar__logo">
-                <i class="ri-code-s-slash-line"></i> 
-                <span>Portfolio</span>
-            </a>
-            <div class="navbar__menu">
-                <a href="#home" class="navbar__link">Home</a>
-                <a href="#projects" class="navbar__link">Projects</a>
-                <a href="#skills" class="navbar__link">Skills</a>
-                <a href="#about" class="navbar__link">About</a>
-                <a href="#contact" class="navbar__link">Contact</a>
-            </div>
-            <button class="navbar__toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </nav>
-        <div class="info-text">
-            <h1>Your Name Here</h1>
-            <p class="info-text__subtitle">Frontend Developer & UI/UX Enthusiast</p>
-            <a href="#about" class="scroll" aria-label="Scroll to about section">
-                <i class="ri-arrow-down-line"></i>
-            </a>
-        </div>
+<div class="wrap">
+  <div class="hero-zone">
+    <div class="water" id="water" aria-hidden="true"></div>
+    <header class="top">
+      <b>Adison Teo</b>
+      <nav aria-label="Sections">
+        <a href="#log">Log</a>
+        <a href="#kit">Toolkit</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero__content">
-            <img src="/assets/profile.png" alt="Profile Image" class="hero__image" 
-                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzQwIiBoZWlnaHQ9IjM0MCIgdmlld0JveD0iMCAwIDM0MCAzNDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzNDAiIGhlaWdodD0iMzQwIiBmaWxsPSIjRjNGNEY2Ii8+CjxjaXJjbGUgY3g9IjE3MCIgY3k9IjE0MCIgcj0iNDAiIGZpbGw9IiM5Q0EzQUYiLz4KPHBhdGggZD0iTTEwMCAyNDBDMTAwIDIxNS4zIDExNS4zIDIwMCAxNDAgMjAwSDE4MEMyMDQuNyAyMDAgMjIwIDIxNS4zIDIyMCAyNDBWMjQwSDEwMFYyNDBaIiBmaWxsPSIjOUNBM0FGIi8+Cjx0ZXh0IHg9IjE3MCIgeT0iMjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNkI3MjgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPllvdXIgUGhvdG88L3RleHQ+Cjwvc3ZnPgo='">
-            <h2>Hello! I'm Your Name</h2>
-        </div>
-        <div class="hero__intro">
-            <h3>Frontend Developer Based in Your City, Country</h3>
-            <p>Crafting intuitive and high-performance web interfaces for digital solutions. Passionate about creating beautiful, functional, and user-centered digital experiences.</p>
-            <div class="hero__actions">
-                <button class="btn" onclick="scrollToSection('contact')">Work With Me</button>
-                <button class="btn btn--secondary" onclick="scrollToSection('projects')">See My Portfolio</button>
-            </div>
-        </div>
-        <div class="hero__socials">
-            <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <i class="ri-github-line"></i>
-            </a>
-            <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <i class="ri-linkedin-box-line"></i>
-            </a>
-            <a href="https://twitter.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                <i class="ri-twitter-line"></i>
-            </a>
-            <a href="mailto:your.email@example.com" aria-label="Email">
-                <i class="ri-mail-line"></i>
-            </a>
-        </div>
+    <section class="hero" aria-labelledby="h1">
+      <span class="note">Computer Science, Taylor's University, Malaysia</span>
+      <h1 id="h1"><span class="line">Six builds since 2022.</span><span class="line">Four in 2026.</span></h1>
+      <p class="lede">I'm Adison Teo, a software engineer and founder. I've run a clothing brand and a car-detailing business, and now I build AI agents and machine-learning systems. I get the first version in front of people fast, then improve it with what they tell me.</p>
+      <div class="ctas">
+        <span class="magnet" data-padding="70"><a class="btn primary" href="#contact">Email me</a></span>
+        <span class="magnet" data-padding="70"><a class="btn" href="#timeline">See the timeline</a></span>
+      </div>
     </section>
+  </div>
 
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <div class="skills__desc">
-            <h3>Experienced Across Multiple Projects and Technologies</h3>
-            <p>Bringing creativity and technical proficiency to building responsive web applications and enhancing user experiences with modern technologies.</p>
-            <div class="skills__actions">
-                <button class="btn" onclick="scrollToSection('contact')">Work With Me</button>
-                <button class="btn btn--secondary" onclick="window.open('mailto:your.email@example.com')">Send Email</button>
-            </div>
-        </div>
-        <div class="skills__stats">
-            <div class="skill__item">
-                <i class="ri-javascript-line"></i>
-                <div class="skill__info">
-                    <h5>40+</h5>
-                    <p>JavaScript Projects</p>
-                </div>
-            </div>
-            <div class="skill__item">
-                <i class="ri-reactjs-line"></i>
-                <div class="skill__info">
-                    <h5>20+</h5>
-                    <p>React Projects</p>
-                </div>
-            </div>
-            <div class="skill__item">
-                <i class="ri-code-s-slash-line"></i>
-                <div class="skill__info">
-                    <h5>50+</h5>
-                    <p>Web Projects</p>
-                </div>
-            </div>
-            <div class="skill__item">
-                <i class="ri-rocket-line"></i>
-                <div class="skill__info">
-                    <h5>12+</h5>
-                    <p>Remote Projects</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="ruler-sec" id="timeline" aria-labelledby="tl-h">
+    <div class="ruler-head">
+      <h2 id="tl-h">The timeline</h2>
+      <span class="now" id="now" aria-live="off">Each tick is one month, January 2022 to December 2026.</span>
+    </div>
+    <div class="scroller">
+      <div class="ruler" id="ruler">
+        <div class="band" style="left:80%;right:0"><span>2026</span></div>
+        <div class="axis"></div>
+        <div class="wake" id="wake"></div>
+        <div class="playhead" id="playhead"></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Projects Section -->
-    <section class="showcase" id="projects">
-        <div class="showcase__header">
-            <h3>I Can Help You With:</h3>
-            <button class="btn" onclick="scrollToSection('contact')">See My Work</button>
+  <section class="ledger" id="log" aria-labelledby="log-h">
+    <h2 id="log-h">What I've built, newest first</h2>
+    <ol class="rows">
+      <li class="row" id="ai-office">
+        <div class="when"><strong>Nov 2026</strong><span>Creator and engineer</span></div>
+        <div>
+          <h3>AI-Office</h3>
+          <p>A supervised AI office for real tasks: a desktop workspace where AI agents take requests, report results for approval, and run a personal secretary, with a 3D headquarters view and a phone companion.</p>
+          <ul class="tags"><li>Electron</li><li>React</li><li>SQLite</li><li>3D</li><li>Tailscale</li></ul>
         </div>
-        <div class="showcase_categories">
-            <section class="category">
-                <div class="category__header">
-                    <div class="category__title">
-                        <i class="ri-macbook-line"></i>
-                        <h4>Portfolio Websites</h4>
-                    </div>
-                    <div class="category__desc">
-                        <p>Designing and developing eye-catching, fully responsive portfolio websites that highlight your skills and projects, ensuring a professional online presence.</p>
-                        <a href="#" aria-label="Share portfolio category">
-                            <i class="ri-share-circle-line"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="category__projects">
-                    <div class="project-card">
-                        <img src="/assets/item-1.png" alt="Portfolio Project 1" class="project-card__image" loading="lazy">
-                        <div class="project-card__info">
-                            <h5>Portfolio Website</h5>
-                            <p>August 2023</p>
-                        </div>
-                        <p class="project-card__desc">A modern, responsive portfolio website built with HTML5, CSS3, and JavaScript. Features smooth animations and mobile-first design.</p>
-                        <div class="project-card__tech">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                        </div>
-                        <button class="btn" onclick="window.open('#', '_blank')">View Live Demo</button>
-                    </div>
-                    <div class="project-card">
-                        <img src="/assets/item-2.png" alt="Portfolio Project 2" class="project-card__image" loading="lazy">
-                        <div class="project-card__info">
-                            <h5>E-commerce Site</h5>
-                            <p>July 2023</p>
-                        </div>
-                        <p class="project-card__desc">A fully functional e-commerce website with shopping cart, user authentication, and payment integration.</p>
-                        <div class="project-card__tech">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">MongoDB</span>
-                        </div>
-                        <button class="btn" onclick="window.open('#', '_blank')">View Live Demo</button>
-                    </div>
-                    <div class="project-card">
-                        <img src="/assets/item-3.jpg" alt="Portfolio Project 3" class="project-card__image" loading="lazy">
-                        <div class="project-card__info">
-                            <h5>Dashboard App</h5>
-                            <p>June 2023</p>
-                        </div>
-                        <p class="project-card__desc">An interactive dashboard with real-time data visualization and analytics for business intelligence.</p>
-                        <div class="project-card__tech">
-                            <span class="tech-tag">Vue.js</span>
-                            <span class="tech-tag">D3.js</span>
-                            <span class="tech-tag">API</span>
-                        </div>
-                        <button class="btn" onclick="window.open('#', '_blank')">View Live Demo</button>
-                    </div>
-                    <div class="project-card">
-                        <img src="/assets/item-4.png" alt="Portfolio Project 4" class="project-card__image" loading="lazy">
-                        <div class="project-card__info">
-                            <h5>Mobile App</h5>
-                            <p>May 2023</p>
-                        </div>
-                        <p class="project-card__desc">A cross-platform mobile application with native performance and modern UI/UX design principles.</p>
-                        <div class="project-card__tech">
-                            <span class="tech-tag">React Native</span>
-                            <span class="tech-tag">Firebase</span>
-                            <span class="tech-tag">Redux</span>
-                        </div>
-                        <button class="btn" onclick="window.open('#', '_blank')">View Live Demo</button>
-                    </div>
-                </div>
-            </section>
+        <div class="proof"><b>160</b><span>commits in its first three weeks</span></div>
+      </li>
+      <li class="row" id="venture">
+        <div class="when"><strong>Nov 2026</strong><span>ML engineer</span></div>
+        <div>
+          <h3>Venture screening model</h3>
+          <p>A pipeline that helps investors screen startups: Crunchbase data plus LLM-derived risk signals, cost-aware decision thresholds, and a plain-language reason for every company.</p>
+          <ul class="tags"><li>Python</li><li>LightGBM</li><li>Optuna</li><li>LLM features</li></ul>
         </div>
-    </section>
+        <div class="proof"><b>5</b><span>models tuned with Optuna</span></div>
+      </li>
+      <li class="row" id="crab">
+        <div class="when"><strong>Jul 2026</strong><span>Design and build</span></div>
+        <div>
+          <h3>Crab delivery ordering</h3>
+          <p>An ordering page for a seafood delivery service, so customers can pick dishes and quantities without a back-and-forth over chat.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>UX</li></ul>
+        </div>
+        <div class="proof"></div>
+      </li>
+      <li class="row" id="agents">
+        <div class="when"><strong>Feb 2026</strong><span>Engineer</span></div>
+        <div>
+          <h3>Automation agents</h3>
+          <p>Scheduled AI agents that send a daily gold-market signal over WhatsApp, summarise GitHub trending, and audit their own sessions against a written memory protocol.</p>
+          <ul class="tags"><li>LLM agents</li><li>Cron</li><li>WhatsApp</li><li>Prompt design</li></ul>
+        </div>
+        <div class="proof"><b>3</b><span>agents on a daily schedule</span></div>
+      </li>
+      <li class="row" id="autobath">
+        <div class="when"><strong>2025</strong><span>Founder</span></div>
+        <div>
+          <h3>AutoBath Detailing</h3>
+          <p>A car and motorcycle detailing business with a tiered service menu, from a quick wash up to ceramic coating packages.</p>
+          <ul class="tags"><li>Pricing</li><li>Operations</li><li>Local business</li></ul>
+        </div>
+        <div class="proof"><b>RM35–1,800</b><span>service menu range</span></div>
+      </li>
+      <li class="row" id="psygosh">
+        <div class="when"><strong>2022–2023</strong><span>Founder</span></div>
+        <div>
+          <h3>PsyGosh Clothing</h3>
+          <p>An online streetwear brand started from scratch: designs, sourcing, Instagram marketing and order handling.</p>
+          <ul class="tags"><li>Brand</li><li>E-commerce</li><li>Social marketing</li></ul>
+        </div>
+        <div class="proof"><b>400+</b><span>pieces sold in a single month</span></div>
+      </li>
+    </ol>
+  </section>
 
-    <!-- About Section -->
-    <section class="career" id="about">
-        <div class="career__jobs">
-            <h3>Work Experience</h3>
-            <div class="job">
-                <i class="ri-code-s-slash-line"></i>
-                <div class="job__info">
-                    <h5>Senior Frontend Developer at <span>TechCorp</span></h5>
-                    <p>February 2020 - Present</p>
-                </div>
-            </div>
-            <div class="job">
-                <i class="ri-reactjs-line"></i>
-                <div class="job__info">
-                    <h5>React Developer at <span>WebSolutions</span></h5>
-                    <p>February 2018 – February 2020</p>
-                </div>
-            </div>
-            <div class="job">
-                <i class="ri-paint-brush-line"></i>
-                <div class="job__info">
-                    <h5>UI/UX Developer at <span>StartupX</span></h5>
-                    <p>March 2016 – January 2018</p>
-                </div>
-            </div>
-        </div>
-        <div class="career__awards">
-            <h3>Awards & Recognition</h3>
-            <div class="award">
-                <div>
-                    <i class="ri-medal-fill"></i>
-                    <div class="award__info">
-                        <h5>Frontend Developer of the Year at <span>Dev Awards</span></h5>
-                        <p>November 2023</p>
-                    </div>
-                </div>
-                <a href="#" aria-label="View award details">
-                    <i class="ri-external-link-line"></i>
-                </a>
-            </div>
-            <div class="award">
-                <div>
-                    <i class="ri-javascript-line"></i>
-                    <div class="award__info">
-                        <h5>Code Mastery Award at <span>CodeFest</span></h5>
-                        <p>January 2023</p>
-                    </div>
-                </div>
-                <a href="#" aria-label="View award details">
-                    <i class="ri-external-link-line"></i>
-                </a>
-            </div>
-            <div class="award">
-                <div>
-                    <i class="ri-award-fill"></i>
-                    <div class="award__info">
-                        <h5>Top Designer at <span>Design Awards</span></h5>
-                        <p>August 2022</p>
-                    </div>
-                </div>
-                <a href="#" aria-label="View award details">
-                    <i class="ri-external-link-line"></i>
-                </a>
-            </div>
-        </div>
-    </section>
+  <section class="kit" id="kit" aria-labelledby="kit-h">
+    <h2 id="kit-h">What I work with</h2>
+    <div class="kit-grid">
+      <div><h3>Languages</h3><p>Python, Java, C++, OCaml, Prolog, ARM assembly on Raspberry Pi, HTML and CSS.</p></div>
+      <div><h3>AI and data</h3><p>Machine learning with LightGBM and Optuna, LLM feature engineering, agents and automation, reinforcement learning and planning (MDP, PDDL).</p></div>
+      <div><h3>Building and business</h3><p>Flask web apps, network security basics, product pricing, brand building and running a small business day to day. I work in English and 中文.</p></div>
+    </div>
+  </section>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <h5>Got a Project?</h5>
-        <h2>Let's Work Together!</h2>
-        <p>I'm always interested in new opportunities and exciting projects.</p>
-        <button class="btn" onclick="window.open('mailto:your.email@example.com')">Send Message</button>
-        <div class="contact__info">
-            <p>Email: <span>your.email@example.com</span></p>
-            <p>Phone: <span>+1 (555) 123-4567</span></p>
-            <p>Location: <span>Your City, Country</span></p>
-        </div>
-    </section>
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Have a seventh build in mind?</h2>
+    <p>I'm open to engineering roles, freelance builds and collaborations on AI products. Email me and I'll reply.</p>
+    <div class="mail">
+      <output id="email">adisonteo33@gmail.com</output>
+      <span class="magnet" data-padding="50"><button class="btn" id="copy" type="button">Copy email</button></span>
+    </div>
+    <span class="copied" id="copied" aria-live="polite"></span>
+    <div class="links">
+      <a href="https://github.com/tsy0311" target="_blank" rel="noopener">My code on GitHub (github.com/tsy0311)</a>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer__brand">
-            <a href="#home">Portfolio</a>
-            <p>© 2024 Your Name. All rights reserved.</p>
-        </div>
-        <div class="footer__links">
-            <a href="#home">Home</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </footer>
+  <footer>
+    <span>© 2026 Adison Teo</span>
+    <a href="#h1" data-top>Back to top</a>
+  </footer>
+</div>
 
-    <!-- Particles.js CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
-    
-    <!-- Main Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
+<script>
+/* Load heavy libraries only where they do something: three.js + Vanta when motion is allowed,
+   React when there is also a fine pointer for the magnet. Each keeps its integrity hash. */
+window.loadScripts = list => list.reduce((p, [src, sri]) => p.then(() => new Promise((ok, fail) => {
+  const s = document.createElement('script');
+  s.src = src; s.integrity = sri; s.crossOrigin = 'anonymous';
+  s.onload = ok; s.onerror = fail;
+  document.head.appendChild(s);
+})), Promise.resolve());
+window.LIBS = {
+  three: ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js', 'sha384-9EQoUIJYrv09/oYhSxnw1VpLcfPw3BM9dE7+D/3wGUPeLLa7F9Z6OAoD+i/M6FK9'],
+  vanta: ['https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js', 'sha384-fs5VqUnBAfynHwt9bbuBxdgqyNG/vUAEV0bbNR1WkKlgIJLlK+jPRNHPNcpKUkKg'],
+  react: ['https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js', 'sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z'],
+  reactDom: ['https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js', 'sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1'],
+};
+</script>
+
+<script>
+/* Magnet, from React Bits (https://github.com/DavidHDev/react-bits), JSX converted to React.createElement.
+   MIT + Commons Clause License Condition v1.0. Copyright (c) 2026 David Haz.
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. */
+(() => {
+if (!matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)').matches) return;
+loadScripts([LIBS.react, LIBS.reactDom]).then(() => {
+
+const { useEffect, useRef } = React;
+
+const DEFAULT_SPRING = { stiffness: 170, damping: 16, mass: 1 };
+
+const smoothstep = (edge0, edge1, value) => {
+  const t = Math.min(1, Math.max(0, (value - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+};
+
+const registry = new Set();
+const field = { pointer: null, owner: null };
+let detach = null;
+
+const reach = (rect, pointer) => {
+  const dx = pointer.x - (rect.left + rect.width / 2);
+  const dy = pointer.y - (rect.top + rect.height / 2);
+  const outside = Math.hypot(Math.max(0, Math.abs(dx) - rect.width / 2), Math.max(0, Math.abs(dy) - rect.height / 2));
+  return { dx, dy, outside };
+};
+
+const arbitrate = () => {
+  let winner = null;
+  let nearest = Infinity;
+  let closest = Infinity;
+  for (const entry of registry) {
+    const s = entry.settings.current;
+    let near = null;
+    if (field.pointer && !s.disabled && !entry.reduce) {
+      near = reach(entry.wrapper.getBoundingClientRect(), field.pointer);
+      if (near.outside > s.padding) near = null;
+    }
+    if (!s.exclusive) {
+      if (near || entry.active) entry.wake();
+      continue;
+    }
+    if (!near) continue;
+    const center = Math.hypot(near.dx, near.dy);
+    if (near.outside < nearest || (near.outside === nearest && center < closest)) {
+      winner = entry;
+      nearest = near.outside;
+      closest = center;
+    }
+  }
+  const previous = field.owner;
+  field.owner = winner;
+  if (previous && previous !== winner) previous.wake();
+  if (winner) winner.wake();
+};
+
+const attach = () => {
+  const onPointerMove = event => {
+    if (event.pointerType === 'touch') return;
+    field.pointer = { x: event.clientX, y: event.clientY };
+    arbitrate();
+  };
+  const onLeave = () => {
+    field.pointer = null;
+    arbitrate();
+  };
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('scroll', arbitrate, { passive: true, capture: true });
+  document.documentElement.addEventListener('pointerleave', onLeave);
+  window.addEventListener('blur', onLeave);
+  return () => {
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('scroll', arbitrate, { capture: true });
+    document.documentElement.removeEventListener('pointerleave', onLeave);
+    window.removeEventListener('blur', onLeave);
+  };
+};
+
+const Magnet = ({
+  children,
+  padding = 100,
+  disabled = false,
+  magnetStrength = 2,
+  maxOffset,
+  exclusive = true,
+  axis = 'both',
+  tilt = 0,
+  scale = 1,
+  spring,
+  onActiveChange,
+  wrapperClassName = '',
+  innerClassName = '',
+  style,
+  ...props
+}) => {
+  const wrapperRef = useRef(null);
+  const innerRef = useRef(null);
+  const wakeRef = useRef(null);
+  const settings = {
+    padding: Math.max(0, padding),
+    disabled,
+    strength: Math.max(0.1, magnetStrength),
+    maxOffset,
+    exclusive,
+    axis,
+    tilt,
+    scale,
+    stiffness: Math.max(1, spring?.stiffness ?? DEFAULT_SPRING.stiffness),
+    damping: Math.max(0, spring?.damping ?? DEFAULT_SPRING.damping),
+    mass: Math.max(0.01, spring?.mass ?? DEFAULT_SPRING.mass),
+    onActiveChange
+  };
+  const settingsRef = useRef(settings);
+  settingsRef.current = settings;
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    const inner = innerRef.current;
+    if (!wrapper || !inner) return undefined;
+
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const current = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 1 };
+    const velocity = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 0 };
+    let active = false;
+    let raf = 0;
+    let last = 0;
+
+    const solve = (target, dt) => {
+      const s = settingsRef.current;
+      let resting = true;
+      Object.keys(current).forEach(key => {
+        const force = s.stiffness * (target[key] - current[key]) - s.damping * velocity[key];
+        velocity[key] += (force / s.mass) * dt;
+        current[key] += velocity[key] * dt;
+        const epsilon = key === 'scale' ? 0.001 : 0.05;
+        if (Math.abs(target[key] - current[key]) > epsilon || Math.abs(velocity[key]) > epsilon) resting = false;
+      });
+      return resting;
+    };
+
+    const measure = () => {
+      const s = settingsRef.current;
+      const target = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 1 };
+      if (s.disabled || reduce || !field.pointer) return { target, engaged: false };
+      if (s.exclusive && field.owner !== entry) return { target, engaged: false };
+      const rect = wrapper.getBoundingClientRect();
+      const { dx, dy, outside } = reach(rect, field.pointer);
+      if (outside > s.padding) return { target, engaged: false };
+      const pull = s.padding > 0 ? 1 - smoothstep(s.padding * 0.5, s.padding, outside) : 1;
+      let x = s.axis === 'y' ? 0 : (dx / s.strength) * pull;
+      let y = s.axis === 'x' ? 0 : (dy / s.strength) * pull;
+      if (s.maxOffset !== undefined && s.maxOffset !== null) {
+        const length = Math.hypot(x, y);
+        if (length > s.maxOffset) {
+          x *= s.maxOffset / length;
+          y *= s.maxOffset / length;
+        }
+      }
+      const nx = Math.max(-1, Math.min(1, dx / Math.max(rect.width / 2, 1)));
+      const ny = Math.max(-1, Math.min(1, dy / Math.max(rect.height / 2, 1)));
+      target.x = x;
+      target.y = y;
+      target.tiltX = -ny * s.tilt * pull;
+      target.tiltY = nx * s.tilt * pull;
+      target.scale = 1 + (s.scale - 1) * pull;
+      return { target, engaged: true };
+    };
+
+    const apply = () => {
+      const { x, y, tiltX, tiltY, scale } = current;
+      const turned = Math.abs(tiltX) > 0.01 || Math.abs(tiltY) > 0.01;
+      inner.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)${
+        turned ? ` perspective(800px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)` : ''
+      }${Math.abs(scale - 1) > 0.0005 ? ` scale(${scale.toFixed(4)})` : ''}`;
+    };
+
+    const frame = now => {
+      raf = 0;
+      const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+      last = now;
+      const { target, engaged } = measure();
+      if (engaged !== active) {
+        active = engaged;
+        entry.active = engaged;
+        if (engaged) wrapper.setAttribute('data-magnet-active', '');
+        else wrapper.removeAttribute('data-magnet-active');
+        settingsRef.current.onActiveChange?.(engaged);
+      }
+      const steps = Math.ceil(dt / (1 / 120));
+      let resting = true;
+      for (let i = 0; i < steps; i++) resting = solve(target, dt / steps);
+      if (resting) {
+        Object.keys(current).forEach(key => {
+          current[key] = target[key];
+          velocity[key] = 0;
+        });
+      }
+      apply();
+      if (!resting) raf = requestAnimationFrame(frame);
+      else last = 0;
+    };
+
+    function wake() {
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+
+    const entry = { wrapper, settings: settingsRef, reduce, wake, active: false };
+    registry.add(entry);
+    if (!detach) detach = attach();
+    wakeRef.current = () => {
+      arbitrate();
+      wake();
+    };
+
+    return () => {
+      cancelAnimationFrame(raf);
+      wakeRef.current = null;
+      registry.delete(entry);
+      if (field.owner === entry) field.owner = null;
+      if (!registry.size && detach) {
+        detach();
+        detach = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    wakeRef.current?.();
+  });
+
+  return React.createElement('div', { ref: wrapperRef, className: wrapperClassName, style: { position: 'relative', display: 'inline-block', ...style }, ...props },
+    React.createElement('div', { ref: innerRef, className: innerClassName, style: { willChange: 'transform' } }, children));
+};
+
+
+  // Wrap each existing .magnet button in a React Bits Magnet island; the original node moves inside so links keep working.
+  const Slot = ({ node }) => {
+    const ref = React.useRef(null);
+    React.useEffect(() => { ref.current.appendChild(node); }, []);
+    return React.createElement('span', { ref, style: { display: 'inline-block' } });
+  };
+  document.querySelectorAll('.magnet').forEach(host => {
+    const node = host.firstElementChild;
+    ReactDOM.createRoot(host).render(
+      React.createElement(Magnet, { padding: +host.dataset.padding || 60, magnetStrength: 3, maxOffset: 14 },
+        React.createElement(Slot, { node }))
+    );
+  });
+}).catch(() => { /* Buttons work without the magnet. */ });
+})();
+</script>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const has = name => typeof window[name] !== 'undefined';
+
+  /* ---------- Ruler: to-scale month axis, Jan 2022 (0) to Dec 2026 (60) ---------- */
+  const M = 60, pct = m => (m / M) * 100;
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ruler = document.getElementById('ruler');
+  const frag = document.createDocumentFragment();
+  for (let m = 0; m <= M; m++) {
+    const t = document.createElement('div');
+    t.className = 'tick' + (m % 12 === 0 ? ' year' : '');
+    t.style.left = pct(m) + '%';
+    frag.appendChild(t);
+    if (m % 12 === 0 && m < M) {
+      const y = document.createElement('span');
+      y.className = 'yr'; y.textContent = 2022 + m / 12;
+      y.style.left = pct(m + 6) + '%';
+      frag.appendChild(y);
+    }
+  }
+  // Pre-2026 builds hang below the axis; the 2026 cluster steps up above it so no stem crosses a label.
+  const builds = [
+    { id: 'psygosh',   name: 'PsyGosh Clothing',  when: '2022–23',  m: 0,    end: 24, below: true },
+    { id: 'autobath',  name: 'AutoBath',          when: '2025',     m: 45,   below: true },
+    { id: 'agents',    name: 'Automation agents', when: 'Feb 2026', m: 49.5, lane: 3 },
+    { id: 'crab',      name: 'Crab ordering',     when: 'Jul 2026', m: 54.5, lane: 2 },
+    { id: 'venture',   name: 'Venture model',     when: 'Nov 2026', m: 58.2, lane: 1 },
+    { id: 'ai-office', name: 'AI-Office',         when: 'Nov 2026', m: 59,   lane: 0 },
+  ];
+  const LANE = 44;
+  builds.forEach(b => {
+    if (b.end) {
+      const bar = document.createElement('div');
+      bar.className = 'span-bar';
+      bar.style.left = pct(b.m) + '%'; bar.style.width = pct(b.end - b.m) + '%';
+      frag.appendChild(bar);
+    }
+    const mk = document.createElement('div');
+    mk.className = 'mk' + (b.below ? ' below' : '');
+    mk.dataset.id = b.id;
+    mk.style.left = pct(b.m) + '%';
+    const stemH = b.below ? 34 : 18 + (3 - b.lane) * LANE;
+    mk.innerHTML = `<button type="button" aria-label="Jump to ${b.name}, ${b.when}">${b.name}<small>${b.when}</small></button><span class="stem" style="height:${stemH}px"></span><span class="dot"></span>`;
+    b.el = mk;
+    frag.appendChild(mk);
+  });
+  ruler.appendChild(frag);
+
+  /* ---------- Lenis smooth scroll, driven by the GSAP ticker ---------- */
+  let lenis = null;
+  if (!reduce && has('Lenis')) {
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    if (has('gsap')) {
+      if (has('ScrollTrigger')) lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  }
+  const goTo = (target, offset = -24) => {
+    if (lenis) lenis.scrollTo(target, { offset, duration: 1.2 });
+    else (typeof target === 'number' ? scrollTo({ top: target }) : target.scrollIntoView({ block: 'start' }));
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const el = document.querySelector(a.getAttribute('href'));
+    if (!el) return;
+    e.preventDefault();
+    goTo(a.hasAttribute('data-top') ? 0 : el);
+  });
+
+  const flash = id => {
+    const row = document.getElementById(id);
+    if (!row) return;
+    goTo(row);
+    row.classList.add('flash');
+    setTimeout(() => row.classList.remove('flash'), 1600);
+  };
+  ruler.addEventListener('click', e => {
+    const mk = e.target.closest('.mk');
+    if (mk) flash(mk.dataset.id);
+  });
+  const setOn = id => builds.forEach(b => b.el.classList.toggle('on', b.id === id));
+  document.querySelectorAll('.row').forEach(r => {
+    r.addEventListener('mouseenter', () => setOn(r.id));
+    r.addEventListener('mouseleave', () => setOn(null));
+  });
+
+  /* ---------- GSAP: headline split on load, timeline playhead scrubbed on scroll ---------- */
+  if (has('gsap') && has('ScrollTrigger')) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (has('SplitText')) gsap.registerPlugin(SplitText);
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (!has('SplitText')) return;
+      let split = null, tween = null, live = true;
+      document.fonts.ready.then(() => {
+        if (!live) return;
+        split = SplitText.create('#h1', { type: 'words', mask: 'words' });
+        tween = gsap.from(split.words, { yPercent: 60, duration: 0.7, ease: 'power3.out', stagger: 0.05 });
+      });
+      // Created after an await, so matchMedia can't track it: undo it ourselves.
+      return () => { live = false; if (tween) tween.kill(); if (split) split.revert(); };
+    });
+
+    // The one scroll moment: pin the timeline and sail a playhead from 2022 to 2026.
+    mm.add('(prefers-reduced-motion: no-preference) and (min-width: 820px)', () => {
+      const sec = document.getElementById('timeline');
+      const now = document.getElementById('now');
+      const head = document.getElementById('playhead');
+      const wake = document.getElementById('wake');
+      const idle = now.textContent;
+      ruler.classList.add('is-scrub');
+      sec.classList.add('pinned');
+      const state = { m: 0 };
+      const render = () => {
+        const p = pct(state.m);
+        head.style.left = p + '%';
+        wake.style.width = p + '%';
+        let current = null;
+        builds.forEach(b => {
+          const passed = state.m >= b.m;
+          b.el.classList.toggle('past', passed);
+          if (passed) current = b;
+        });
+        const mi = Math.min(M - 1, Math.floor(state.m));
+        const date = MONTHS[mi % 12] + ' ' + (2022 + Math.floor(mi / 12));
+        now.textContent = current ? `${date}. Latest build: ${current.name}` : date;
+      };
+      gsap.to(state, {
+        m: M, ease: 'none', onUpdate: render,
+        scrollTrigger: { trigger: sec, start: 'top top', end: '+=140%', pin: true, scrub: 1 }
+      });
+      render();
+      return () => {
+        ruler.classList.remove('is-scrub');
+        sec.classList.remove('pinned');
+        builds.forEach(b => b.el.classList.remove('past'));
+        head.style.left = '0'; wake.style.width = '0';
+        now.textContent = idle;
+      };
+    });
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+
+  /* ---------- Vanta waves behind the hero (skipped under reduced motion) ---------- */
+  const water = document.getElementById('water');
+  let fx = null, running = false;
+  const tokenHex = name => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace('#', '');
+    return parseInt(v.length === 3 ? v.replace(/./g, c => c + c) : v, 16);
+  };
+  // Vanta's destroy() never releases its WebGL context, so build the effect once and pause it instead.
+  const pause = () => { if (fx && running) { cancelAnimationFrame(fx.req); running = false; } };
+  const resume = () => { if (fx && !running) { running = true; fx.animationLoop(); } };
+  if (!reduce) {
+    loadScripts([LIBS.three, LIBS.vanta]).then(() => {
+      fx = VANTA.WAVES({
+        el: water, THREE: window.THREE,
+        mouseControls: false, touchControls: false, gyroControls: false,
+        scale: 1, scaleMobile: 1,
+        color: tokenHex('--wave'), shininess: 18, waveHeight: 14, waveSpeed: 0.45, zoom: 0.85
+      });
+      running = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([en]) => (en.isIntersecting ? resume() : pause())).observe(water);
+      }
+      const retheme = () => fx.setOptions({ color: tokenHex('--wave') });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+      new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }).catch(() => { /* The gradient behind the hero stays as the fallback. */ });
+  }
+
+  /* ---------- Copy email ---------- */
+  const copyBtn = document.getElementById('copy'), msg = document.getElementById('copied');
+  const email = document.getElementById('email');
+  copyBtn.addEventListener('click', () => {
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(email);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = 'Email selected. Press Ctrl+C or ⌘C to copy it.';
+    };
+    try {
+      navigator.clipboard.writeText(email.textContent).then(() => { msg.textContent = 'Email copied.'; }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
 </body>
 </html>
