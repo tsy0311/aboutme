@@ -1,163 +1,26 @@
-# Portfolio Website
+# Ship Log — Adison Teo's portfolio
 
-A modern, responsive portfolio website built with HTML5, CSS3, and JavaScript, optimized for deployment and performance.
+A one-page portfolio: six builds since 2022 on a to-scale timeline, with the story and stack behind each.
 
-## Features
+Live: https://tsy0311.github.io/aboutme/
 
-- 🎨 Modern, responsive design
-- ⚡ Fast loading with Vite build system
-- 📱 Mobile-first approach
-- 🎭 Smooth animations and transitions
-- 🔍 SEO optimized
-- ♿ Accessible design
-- 🚀 Easy deployment to GitHub Pages, Netlify, or Vercel
+## How it's built
 
-## Tech Stack
+A single static page, `site/index.html`, with no build step. Libraries load from CDNs, pinned to exact versions with integrity hashes:
 
-- **HTML5** - Semantic markup
-- **CSS3** - Modern styling with Flexbox and Grid
-- **JavaScript (ES6+)** - Interactive functionality
-- **Vite** - Build tool and development server
-- **Particles.js** - Background animations
+- [GSAP](https://github.com/greensock/GSAP) 3.13.0 with ScrollTrigger and SplitText: the headline reveal and the pinned, scrubbed timeline
+- [Lenis](https://github.com/darkroomengineering/lenis) 1.1.20: smooth scrolling, synced to the GSAP ticker
+- [Vanta](https://github.com/tengbao/vanta) 0.5.24 WAVES on three.js r134: the water behind the hero, loaded only when motion is allowed
+- [React Bits](https://github.com/DavidHDev/react-bits) Magnet on React 18.3.1: magnetic buttons, loaded only for mouse users who allow motion. React Bits is MIT + Commons Clause, Copyright (c) 2026 David Haz; the notice is kept in the page source.
 
-## Getting Started
+Visitors who prefer reduced motion get a still page with no smooth scroll, water or scroll animation.
 
-### Prerequisites
+## Deploy
 
-- Node.js (version 14 or higher)
-- npm or yarn
+Pushing to `main` runs `.github/workflows/deploy.yml`, which publishes `site/` to the `gh-pages` branch that GitHub Pages serves.
 
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/portfolio-website.git
-cd portfolio-website
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Start development server:
-```bash
-npm run dev
-```
-
-4. Open your browser and visit `http://localhost:3000`
-
-### Building for Production
+To preview locally:
 
 ```bash
-npm run build
+python3 -m http.server 8000 --directory site
 ```
-
-The built files will be in the `dist` directory.
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-## Customization
-
-### Personal Information
-
-1. Open `src/main.js` and update the `portfolioConfig` object:
-```javascript
-const portfolioConfig = {
-    name: "Your Name",
-    title: "Your Title",
-    location: "Your City, Country",
-    email: "your.email@example.com",
-    phone: "+1 (555) 123-4567",
-    // ... other config
-};
-```
-
-2. Update the HTML content in `src/index.html`:
-   - Replace placeholder text with your information
-   - Add your actual project images to the `assets` folder
-   - Update social media links
-
-### Styling
-
-- Main styles are in `src/styles/main.css`
-- Colors and themes can be customized using CSS custom properties
-- Responsive breakpoints are defined in the media queries section
-
-### Adding Projects
-
-1. Add project images to the `assets` folder
-2. Update the project cards in the HTML
-3. Modify the project data in the JavaScript if needed
-
-## Deployment
-
-### GitHub Pages
-
-1. Build the project:
-```bash
-npm run build
-```
-
-2. Deploy to GitHub Pages:
-```bash
-npm run deploy
-```
-
-### Netlify
-
-1. Connect your GitHub repository to Netlify
-2. Set build command: `npm run build`
-3. Set publish directory: `dist`
-4. Deploy!
-
-### Vercel
-
-1. Install Vercel CLI:
-```bash
-npm i -g vercel
-```
-
-2. Deploy:
-```bash
-vercel
-```
-
-## Performance Optimization
-
-- Images are lazy-loaded for better performance
-- CSS and JavaScript are minified in production
-- Critical resources are preloaded
-- Particles.js is loaded asynchronously
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Contact
-
-- Email: your.email@example.com
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/in/yourusername)
-- GitHub: [Your GitHub Profile](https://github.com/yourusername)
-
----
-
-Made with ❤️ by [Your Name](https://github.com/yourusername)
